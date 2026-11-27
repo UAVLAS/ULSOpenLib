@@ -3442,7 +3442,7 @@
                         "widgets": [
                             {
                                 "widget": "bar",
-                                "title": "ADS emitter currents",
+                                "title": "ADS emitter currents (peak)",
                                 "span": 2,
                                 "min": 0,
                                 "series": [
@@ -3490,7 +3490,7 @@
                             },
                             {
                                 "widget": "bar",
-                                "title": "DACS emitter currents",
+                                "title": "DACS emitter currents (peak)",
                                 "min": 0,
                                 "series": [
                                     "emsG2.Idled"

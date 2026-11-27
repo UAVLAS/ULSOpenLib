@@ -16,14 +16,14 @@
                     "name": "Ialed",
                     "type": "float",
                     "lenght": 37,
-                    "description": "ADS emitters 1..37 (SFH4248), current in their ADS slot",
+                    "description": "ADS emitters 1..37 (SFH4248), peak current in ESTS at the ADS level (ILED_L, last 0.5 ms of 1.5 ms lit, less the zero-current baseline taken before the frame), one emitter per frame, smoothed; -1 when it could not be read",
                     "units": "A"
                 },
                 {
                     "name": "Idled",
                     "type": "float",
                     "lenght": 4,
-                    "description": "DACS emitters 1..4 (LUXEON IR), current in their DACS slot",
+                    "description": "DACS emitters 1..4 (LUXEON IR), peak current in ESTS at the DACS level (ILED_H, last 0.5 ms of 1.5 ms lit, less the zero-current baseline taken before the frame), one emitter per frame after the 37 ADS ones, smoothed; -1 when it could not be read",
                     "units": "A"
                 },
                 {
