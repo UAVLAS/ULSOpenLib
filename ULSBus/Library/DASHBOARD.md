@@ -86,8 +86,11 @@ averages (1+2)/2 and (3+4)/2 should match - the difference within a pair is
 the yaw, the pairs together see the same light - so the card reads green
 while they are within half of `dacsBalance` of their mean, amber up to it,
 and red past it: a receiver working badly or a wrong DACS signal. `yaw` is a
-series list in degrees, drawn as needles on one compass (0 up, clockwise;
-the first series is the bold needle) and named by `yawLabels`. `channels` is a list of whole arrays, one bar chart
+series list in degrees, drawn as needles on one compass (0 up; the first
+series is the bold needle) and named by `yawLabels`. The receivers report the
+transmitter's yaw seen from the vehicle, which goes negative as the vehicle
+turns clockwise, so each needle sits at minus its value and turns with the
+receiver, as ULSTools drew its drone; the numbers beside it are as reported. `channels` is a list of whole arrays, one bar chart
 each with numbered columns and the peak picked out, all on one scale (`min`,
 `max`, else autoscaled) so the channels compare at a glance; `bins` shows only
 the first so many elements, for an object sized for more than the firmware
