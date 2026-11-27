@@ -98,7 +98,7 @@ The levels are ordered and each includes the ones before it: a tool set to
   firmware starts reading the field, give it its real level.
 - **A flag bit whose name starts with `reserved_` is reserved the same way.**
   A level cannot sit on one bit of a flags variable, so the prefix does it:
-  `reserved_disable_imu` keeps the bit, its meaning and a unique generated
+  `reserved_noise_debug` keeps the bit, its meaning and a unique generated
   constant, and a tool leaves its checkbox out. Drop the prefix when the
   firmware starts using the bit.
 

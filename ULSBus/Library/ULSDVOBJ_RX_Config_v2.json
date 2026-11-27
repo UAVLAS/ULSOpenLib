@@ -21,8 +21,8 @@
                     "flags": [
                         "transmitter_level_compensation",
                         "reserved_noise_debug",
-                        "reserved_disable_imu",
-                        "reserved_disable_mrx",
+                        "disable_compass_mode",
+                        "disable_mrx",
                         "disable_dacs_yaw_correction",
                         "disable_indication"
                     ]
