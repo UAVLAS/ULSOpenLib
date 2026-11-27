@@ -66,7 +66,7 @@
                     "name": "code",
                     "type": "uint8",
                     "lenght": 32,
-                    "description": "Event code: 1 Boot, 2 CfgLoaded, 3 CfgSaved, 4 CfgSaveFail, 5 CfgMigrated, 6 Fault, 7 FramError, 8 LogCleared, 9 CountersCleared, 10 LogOverflow, 11 Formatted, 128+ device specific"
+                    "description": "Event code: 1 Boot, 2 CfgLoaded, 3 CfgSaved, 4 CfgSaveFail, 5 CfgMigrated, 6 Fault, 7 FramError, 8 LogCleared, 9 CountersCleared, 10 LogOverflow, 11 Formatted, 12 VledCtrlFail (arg: control number), 128+ device specific"
                 },
                 {
                     "name": "arg",

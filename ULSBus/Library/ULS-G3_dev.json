@@ -3408,6 +3408,30 @@
                                         "ref": "status.status#1",
                                         "label": "LED regulator",
                                         "ok": 1
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#0",
+                                        "label": "VLED control 1"
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#1",
+                                        "label": "VLED control 2"
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#2",
+                                        "label": "VLED control 3"
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#3",
+                                        "label": "VLED control 4"
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#4",
+                                        "label": "VLED control 5"
+                                    },
+                                    {
+                                        "ref": "status.vled_control_errors#5",
+                                        "label": "VLED control 6"
                                     }
                                 ]
                             }
