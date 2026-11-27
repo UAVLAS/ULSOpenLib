@@ -2928,11 +2928,173 @@
                     "title": "Blitz",
                     "object": "ULSDVOBJ_BLITZ_Debug_v1",
                     "address": "0x0101"
+                },
+                {
+                    "name": "emsg2Debug",
+                    "title": "EMS G2",
+                    "object": "ULSDVOBJ_EMSG2_Debug_v1",
+                    "address": "0x0102"
                 }
             ],
             "dashboard": {
                 "rate": 100,
                 "sections": [
+                    {
+                        "title": "Status",
+                        "widgets": [
+                            {
+                                "widget": "health",
+                                "title": "Landing solution",
+                                "span": 2,
+                                "items": [
+                                    {
+                                        "ref": "emsg2Debug.error#0",
+                                        "label": "Signal"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#7",
+                                        "label": "Packets (CRC)"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#5",
+                                        "label": "DACS balance"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#6",
+                                        "label": "Front end (saturation)"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#1",
+                                        "label": "Position in transmitter frame"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#3",
+                                        "label": "Ground unit attitude"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#4",
+                                        "label": "MRX yaw"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.error#2",
+                                        "label": "Landing position (receiver frame)"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Receiver",
+                        "widgets": [
+                            {
+                                "widget": "receiver",
+                                "title": "Receiver",
+                                "span": 2,
+                                "gauges": [
+                                    {
+                                        "ref": "emsg2Debug.syncMargin",
+                                        "label": "Sync",
+                                        "max": 60,
+                                        "weak": 6,
+                                        "good": 12,
+                                        "count": [
+                                            "emsg2Debug.packetsOk",
+                                            "emsg2Debug.packetsBad"
+                                        ]
+                                    },
+                                    {
+                                        "ref": "status.prob",
+                                        "label": "Probability",
+                                        "max": 1,
+                                        "weak": 0.3,
+                                        "good": 0.6,
+                                        "count": "emsg2Debug.packetsOk"
+                                    }
+                                ],
+                                "dacs": [
+                                    "status.dacs_power[0]",
+                                    "status.dacs_power[1]",
+                                    "status.dacs_power[2]",
+                                    "status.dacs_power[3]"
+                                ],
+                                "dacsLabels": [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4"
+                                ],
+                                "dacsBalance": 0.4,
+                                "yaw": [
+                                    "status.correctedYaw",
+                                    "status.mrxYaw",
+                                    "status.dacsYaw"
+                                ],
+                                "yawLabels": [
+                                    "Corrected",
+                                    "MRX",
+                                    "DACS"
+                                ],
+                                "channels": [
+                                    "debug.beansA",
+                                    "debug.beansB"
+                                ],
+                                "channelLabels": [
+                                    "A (low gain)",
+                                    "B (high gain)"
+                                ],
+                                "saturation": [
+                                    "status.saturation*0.04",
+                                    "status.saturation*0.04"
+                                ],
+                                "stats": [
+                                    {
+                                        "ref": "emsg2Debug.packetsOk",
+                                        "label": "Packets"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.packetsBad",
+                                        "label": "CRC bad"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.syncs",
+                                        "label": "Syncs"
+                                    },
+                                    {
+                                        "ref": "status.distance",
+                                        "label": "Distance"
+                                    },
+                                    {
+                                        "ref": "status.dacsDistance",
+                                        "label": "DACS distance"
+                                    },
+                                    {
+                                        "ref": "status.dacsYaw",
+                                        "label": "DACS yaw"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.dacsBalance",
+                                        "label": "DACS apart"
+                                    },
+                                    {
+                                        "ref": "emsg2Debug.dacsChannel",
+                                        "label": "DACS on A"
+                                    },
+                                    {
+                                        "ref": "status.synqChannel",
+                                        "label": "ADS on B"
+                                    },
+                                    {
+                                        "ref": "status.level",
+                                        "label": "Level"
+                                    },
+                                    {
+                                        "ref": "status.saturation",
+                                        "label": "Front end"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "title": "Position",
                         "widgets": [
@@ -3080,6 +3242,28 @@
                                 "series": [
                                     "status.saturation"
                                 ]
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "Sync margin (0 dB = edge of detection)",
+                                "series": [
+                                    "emsg2Debug.syncMargin"
+                                ],
+                                "labels": [
+                                    "Sync margin"
+                                ],
+                                "min": 0
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "DACS pairs apart (limit 0.4)",
+                                "series": [
+                                    "emsg2Debug.dacsBalance"
+                                ],
+                                "labels": [
+                                    "DACS apart"
+                                ],
+                                "min": 0
                             }
                         ]
                     },

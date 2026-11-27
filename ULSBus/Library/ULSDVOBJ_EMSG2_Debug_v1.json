@@ -1,0 +1,79 @@
+{
+    "BookVersion": "1.0",
+    "Objects": [
+        {
+            "name": "ULSDVOBJ_EMSG2_Debug_v1",
+            "description": "EMSP G2 receiver performance: how sync and packets are coming in, the DACS pair balance, and the landing-solution verdicts. Counters free-run from power on; compare with an earlier reading.",
+            "access": "read",
+            "level": "service",
+            "variables": [
+                {
+                    "name": "syncs",
+                    "type": "uint32",
+                    "description": "Preambles found: the sync correlation passed the threshold on all 16 bits"
+                },
+                {
+                    "name": "packetsOk",
+                    "type": "uint32",
+                    "description": "Packets whose CRC passed"
+                },
+                {
+                    "name": "packetsBad",
+                    "type": "uint32",
+                    "description": "Preambles found whose packet then failed CRC"
+                },
+                {
+                    "name": "syncPower",
+                    "type": "uint32",
+                    "description": "Sync correlation peak of the last preamble found, high-gain ADC counts summed over its 16 bits"
+                },
+                {
+                    "name": "syncMargin",
+                    "type": "float",
+                    "description": "The same over the weakest correlation that still syncs (the per-bit threshold on all 16 bits), 20 log10. 0 dB is the edge of detection",
+                    "units": "dB"
+                },
+                {
+                    "name": "dacsBalance",
+                    "type": "float",
+                    "description": "DACS pairs apart, last frame: |(1+2)/2 - (3+4)/2| over their mean. The pairs see the same light, so above 0.4 the receiver distrusts the frame and drops its position fix"
+                },
+                {
+                    "name": "dacsPower",
+                    "type": "float",
+                    "description": "DACS mean power, last frame, high-gain ADC scale (what the DACS distance is taken from)"
+                },
+                {
+                    "name": "dacsChannel",
+                    "type": "uint8",
+                    "description": "Channel the last DACS was read from: 0 = B (high gain), 1 = A (low gain), because B saturated during sync"
+                },
+                {
+                    "name": "qualityChecks",
+                    "type": "uint32",
+                    "description": "Frames checked for DACS balance"
+                },
+                {
+                    "name": "dacsBad",
+                    "type": "uint32",
+                    "description": "Of those, frames with the DACS pairs more than 0.4 apart"
+                },
+                {
+                    "name": "error",
+                    "type": "uint32",
+                    "description": "Landing-solution and signal verdicts over the last 1 s: a bit is set while the thing it names is failing. Bits 5 and 7 take the majority of the second's frames, so one odd frame does not trip them",
+                    "flags": [
+                        "no_signal",
+                        "no_position",
+                        "no_landing_position",
+                        "no_gu_attitude",
+                        "no_mrx_yaw",
+                        "dacs_unbalanced",
+                        "front_end_saturated",
+                        "packet_errors"
+                    ]
+                }
+            ]
+        }
+    ]
+}
