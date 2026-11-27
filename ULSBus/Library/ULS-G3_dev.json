@@ -2934,6 +2934,18 @@
                     "title": "EMS G2",
                     "object": "ULSDVOBJ_EMSG2_Debug_v1",
                     "address": "0x0102"
+                },
+                {
+                    "name": "links",
+                    "title": "Links",
+                    "object": "ULSDVOBJ_SYS_Links_v1",
+                    "address": "0x0011"
+                },
+                {
+                    "name": "mav1",
+                    "title": "MAVLink serial 1",
+                    "object": "ULSDVOBJ_MAV_Debug_v1",
+                    "address": "0x0012"
                 }
             ],
             "dashboard": {
@@ -2978,6 +2990,38 @@
                                     {
                                         "ref": "emsg2Debug.error#2",
                                         "label": "Landing position (receiver frame)"
+                                    }
+                                ]
+                            },
+                            {
+                                "widget": "counters",
+                                "title": "Links",
+                                "span": 2,
+                                "rows": [
+                                    "Serial 1",
+                                    "",
+                                    "CAN 1",
+                                    "",
+                                    "USB"
+                                ],
+                                "columns": [
+                                    {
+                                        "ref": "links.rxPackets",
+                                        "label": "Rx packets"
+                                    },
+                                    {
+                                        "ref": "links.txPackets",
+                                        "label": "Tx packets"
+                                    },
+                                    {
+                                        "ref": "links.rxErrors",
+                                        "label": "Rx errors",
+                                        "errors": true
+                                    },
+                                    {
+                                        "ref": "links.txErrors",
+                                        "label": "Tx errors",
+                                        "errors": true
                                     }
                                 ]
                             }
@@ -3194,6 +3238,120 @@
                                     "Corrected",
                                     "MRX",
                                     "DACS"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "title": "MAVLink",
+                        "widgets": [
+                            {
+                                "widget": "counters",
+                                "title": "Received from the vehicle",
+                                "rows": [
+                                    "HEARTBEAT",
+                                    "ATTITUDE",
+                                    "LOCAL_POSITION_NED",
+                                    "PARAM_EXT_REQUEST_LIST",
+                                    "Other"
+                                ],
+                                "columns": [
+                                    {
+                                        "ref": "mav1.rxMsg",
+                                        "label": "Serial 1"
+                                    }
+                                ]
+                            },
+                            {
+                                "widget": "counters",
+                                "title": "Sent to the vehicle",
+                                "rows": [
+                                    "HEARTBEAT",
+                                    "REQUEST_DATA_STREAM",
+                                    "LANDING_TARGET BODY_FRD",
+                                    "LANDING_TARGET LOCAL_OFFSET_NED",
+                                    "LANDING_TARGET LOCAL_NED",
+                                    "VISION_POSITION_ESTIMATE",
+                                    "PARAM_EXT_VALUE"
+                                ],
+                                "columns": [
+                                    {
+                                        "ref": "mav1.txMsg",
+                                        "label": "Serial 1"
+                                    }
+                                ]
+                            },
+                            {
+                                "widget": "counters",
+                                "title": "Other messages received (not used)",
+                                "rows": [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5",
+                                    "6",
+                                    "7",
+                                    "8"
+                                ],
+                                "columns": [
+                                    {
+                                        "ref": "mav1.otherId",
+                                        "label": "Message id",
+                                        "rate": false
+                                    },
+                                    {
+                                        "ref": "mav1.otherCount",
+                                        "label": "Count"
+                                    }
+                                ]
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "LANDING_TARGET sent, BODY_FRD",
+                                "series": [
+                                    "mav1.ltBodyFrd"
+                                ],
+                                "labels": [
+                                    "X",
+                                    "Y",
+                                    "Z"
+                                ]
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "LANDING_TARGET sent, LOCAL_OFFSET_NED",
+                                "series": [
+                                    "mav1.ltOffsetNed"
+                                ],
+                                "labels": [
+                                    "North",
+                                    "East",
+                                    "Down"
+                                ]
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "LANDING_TARGET sent, LOCAL_NED",
+                                "series": [
+                                    "mav1.ltLocalNed"
+                                ],
+                                "labels": [
+                                    "North",
+                                    "East",
+                                    "Down"
+                                ]
+                            },
+                            {
+                                "widget": "realtime",
+                                "title": "VISION_POSITION_ESTIMATE sent",
+                                "series": [
+                                    "mav1.visionPos"
+                                ],
+                                "labels": [
+                                    "North",
+                                    "East",
+                                    "Down"
                                 ]
                             }
                         ]
